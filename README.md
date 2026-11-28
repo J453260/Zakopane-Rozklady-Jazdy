@@ -7,3 +7,6 @@ Wypuszczenie strony
 
 # 18.07.2026
 Dodanie funkcjonalności: Odjazdy z przystanku
+
+# 28.11.2026
+Dokończenie brygad
