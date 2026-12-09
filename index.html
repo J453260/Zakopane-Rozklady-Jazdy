@@ -23,6 +23,7 @@
   <!-- GŁÓWNA NAWIGACJA -->
   <div class="main-nav">
     <button class="main-nav-btn active" onclick="showView('lines', this)">📋 Rozkłady</button>
+    <button class="main-nav-btn" onclick="showView('connections', this)">🔎 Połączenia</button>
     <button class="main-nav-btn" onclick="showView('brigades', this)">🚌 Brygady</button>
     <button class="main-nav-btn" onclick="showView('departures', this)">🚏 Odjazdy z przystanku</button>
   </div>
@@ -60,6 +61,27 @@
     <div class="line-section" id="line-18"><div class="tt-card"><div class="tt-header"><div class="tt-linenum">18</div><div><div class="tt-dest" id="dest-18">—</div><div class="tt-stop-label">Kliknij przystanek, aby zobaczyć rozkład jazdy</div></div></div><div class="direction-toggle" id="dirtoggle-18"></div><div class="tt-route" id="route-18"></div><div class="tt-footer">MPK S.A. · Rozkład ważny od 2026.06.03</div></div></div>  
   </div>
 
+  <!-- ===== WIDOK: WYSZUKIWARKA POŁĄCZEŃ ===== -->
+  <div id="view-connections" class="main-view">
+    <form id="conn-form" class="conn-form">
+      <label>Skąd <select id="conn-from"><option value="">— wybierz —</option></select></label>
+      <button type="button" id="conn-swap" class="dir-btn" title="Zamień kierunek">⇅ Zamień</button>
+      <label>Dokąd <select id="conn-to"><option value="">— wybierz —</option></select></label>
+      <label>Data <input type="date" id="conn-date"></label>
+      <label>Godzina <input type="time" id="conn-time"></label>
+      <label>Min. czas na przesiadkę
+        <select id="conn-transfer">
+          <option value="1">1 min</option>
+          <option value="3" selected>3 min</option>
+          <option value="5">5 min</option>
+          <option value="10">10 min</option>
+        </select>
+      </label>
+      <button type="submit" class="dir-btn active">Szukaj połączenia</button>
+    </form>
+    <div id="conn-results"></div>
+  </div>
+
   <!-- ===== WIDOK: BRYGADY ===== -->
   <div id="view-brigades" class="main-view">
 
@@ -73,7 +95,7 @@
     <!-- Lista linii z brygadami -->
     <div id="brig-lines-list"></div>
   </div>
-  
+
   <!-- ===== WIDOK: ODJAZDY Z PRZYSTANKU ===== -->
   <div id="view-departures" class="main-view">
     <div class="dep-search-wrap">
@@ -89,6 +111,8 @@
 
 <script src="brigades.js"></script>
 <script src="script.js"></script>
+<script src="LinieOkazjonalne.js"></script>
 <script src="departures.js"></script>
+<script src="connections.js"></script>
 </body>
 </html>
