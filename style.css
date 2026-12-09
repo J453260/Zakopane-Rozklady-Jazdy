@@ -728,6 +728,94 @@ table.tt td.mins {
   color: var(--gray-mid);
 }
 
+/* ---- KOMUNIKATY ---- */
+.notices-empty {
+  font-size: 13px;
+  color: var(--gray-mid);
+  margin-top: 12px;
+}
+.notice-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+  background: var(--white);
+  border-left: 5px solid #ccc;
+}
+.notice-info    { border-left-color: var(--blue); }
+.notice-warning { border-left-color: #e67e22; }
+.notice-alert   { border-left-color: var(--red); }
+
+.notice-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px 6px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.notice-icon { font-size: 16px; }
+.notice-type-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--gray-mid);
+}
+.notice-info    .notice-type-label { color: var(--blue); }
+.notice-warning .notice-type-label { color: #e67e22; }
+.notice-alert   .notice-type-label { color: var(--red); }
+
+.notice-date {
+  font-size: 11px;
+  color: var(--gray-mid);
+  margin-left: auto;
+}
+.notice-valid {
+  font-size: 10px;
+  color: var(--gray-mid);
+  background: var(--gray-light);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+.notice-valid-permanent { background: #eafaf1; color: #27ae60; }
+.notice-lines { display: flex; gap: 4px; flex-wrap: wrap; }
+.notice-line-badge {
+  background: var(--blue);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.notice-line-all {
+  font-size: 10px;
+  color: var(--gray-mid);
+  font-style: italic;
+}
+.notice-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-dark);
+  padding: 10px 14px 4px;
+}
+.notice-body {
+  font-size: 13px;
+  color: var(--gray-dark);
+  padding: 0 14px 14px;
+  line-height: 1.5;
+}
+
+/* ---- LINIE OKAZJONALNE ---- */
+.occ-card { margin-bottom: 20px; }
+.occ-notes {
+  font-size: 12px;
+  color: var(--gray-mid);
+  padding: 6px 18px 10px;
+  font-style: italic;
+  border-top: 1px solid #f0f0f0;
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 600px) {
   .main-nav-btn { font-size: 13px; padding: 8px 10px; }
@@ -735,4 +823,44 @@ table.tt td.mins {
   .tt-dest { font-size: 13px; }
   .stop-name { font-size: 12px; }
   .dep-select { max-width: 100%; }
+}
+/* ---- WYSZUKIWARKA POŁĄCZEŃ ---- */
+.main-nav { flex-wrap: wrap; }
+.conn-form {
+  background: var(--white); border-radius: 8px; padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10); margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+}
+.conn-form label {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 12px; font-weight: 600; color: var(--gray-dark);
+}
+.conn-form select, .conn-form input {
+  font-family: var(--font); font-size: 14px; padding: 7px 10px;
+  border: 1px solid #ccc; border-radius: 6px; background: var(--white);
+  max-width: 100%;
+}
+.conn-card {
+  background: var(--white); border-radius: 8px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10); margin-bottom: 14px;
+}
+.conn-head {
+  background: var(--blue); color: var(--white); padding: 10px 16px;
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: 6px; font-size: 12px;
+}
+.conn-times { font-size: 17px; font-weight: 700; }
+.conn-nextday { font-size: 9px; margin-left: 1px; }
+.conn-leg { display: flex; gap: 12px; padding: 12px 16px; font-size: 13px; color: var(--gray-dark); }
+.conn-line {
+  background: var(--blue); color: var(--white); font-weight: 700;
+  min-width: 32px; height: 26px; border-radius: 4px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.conn-leg-body { line-height: 1.7; }
+.conn-dir, .conn-leg details { font-size: 11px; color: var(--gray-mid); }
+.conn-leg summary { cursor: pointer; }
+.conn-wait { background: var(--gray-light); padding: 5px 16px; font-size: 11px; color: var(--gray-mid); }
+@media (max-width: 600px) {
+  .conn-form label { width: 100%; }
 }
