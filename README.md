@@ -10,3 +10,6 @@ Dodanie funkcjonalności: Odjazdy z przystanku
 
 # 28.11.2026
 Dokończenie brygad
+
+# 09.12.2026
+Dodanie wyszukiwarki połączeń
