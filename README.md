@@ -13,3 +13,6 @@ Dokończenie brygad
 
 # 09.12.2026
 Dodanie wyszukiwarki połączeń
+
+# 15.12.2026
+Uwzględnienie w wyszukiwarce rozkładów kursów nie realizowanych w niektórych dniach.
