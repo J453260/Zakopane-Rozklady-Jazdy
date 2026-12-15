@@ -64,6 +64,13 @@ function _toMin(time) {
 }
 
 // Zwraca listę kursów z dnia `date`, przesuniętych o `base` minut.
+// Wpisy dla etykiety dnia; "Niedziele i święta" pasuje też do klucza "Niedziele".
+function _entriesFor(dir, label) {
+  if (dir.baseSchedule[label]) return dir.baseSchedule[label];
+  if (label.startsWith("Niedziele") && dir.baseSchedule["Niedziele"]) return dir.baseSchedule["Niedziele"];
+  return [];
+}
+
 function _tripsForDate(date, base) {
   const trips = [];
   const iso = _isoDate(date);
@@ -90,12 +97,17 @@ function _tripsForDate(date, base) {
 
   function eachDirection(data, fn) {
     if (!data.bwd || !data.bwd.stops) data.bwd = makeReverse(data.fwd, data.bwd);
-    [data.fwd, data.bwd].forEach(fn);
+    [["fwd", data.fwd], ["bwd", data.bwd]].forEach(([key, dir]) => fn(dir, key));
   }
 
   const label = _dayLabelFor(date);
   Object.entries(lines).forEach(([num, data]) => {
-    eachDirection(data, dir => addDirection(num, dir, dir.baseSchedule[label] || [], false));
+    if (!lineRunsOn(num, label, date)) return;
+    eachDirection(data, (dir, key) => {
+      const entries = _entriesFor(dir, label)
+        .filter(e => courseRunsOn(num, key, label, e, date));
+      addDirection(num, dir, entries, false);
+    });
   });
 
   occasionalLines.forEach(line => {
